@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💌 求原谅协议 💌</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-family:"Helvetica Neue", sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+}
+
+h1{
+    color:white;
+    font-size:28px;
+    text-align:center;
+    text-shadow:2px 2px 6px rgba(0,0,0,0.2);
+    margin-bottom:40px;
+}
+
+/* 按钮容器 */
+.button-container{
+    display:flex;
+    gap:60px;   /* 关键：拉开距离 */
+    position:relative;
+    z-index:2;
+}
+
+button{
+    padding:12px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#agree{
+    background:white;
+    color:#ff4d6d;
+    font-weight:bold;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+#reject{
+    background:#ff4d6d;
+    color:white;
+    position:relative;
+}
+
+.big-screen{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+    font-size:30px;
+    text-align:center;
+    animation: fadeIn 1s;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    animation: floatUp 5s linear infinite;
+    opacity:0.8;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(100vh);opacity:1;}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>💌 刘羿汝专属求原谅协议 💌</h1>
+
+<div class="button-container">
+    <button id="agree">💖 同意原谅</button>
+    <button id="reject">🙈 再想想</button>
+</div>
+
+<script>
+let count = 0;
+let size = 20;
+
+const agree = document.getElementById("agree");
+const reject = document.getElementById("reject");
+
+// 同意按钮逻辑
+agree.onclick = function(){
+    count++;
+    size += 6;
+    agree.style.fontSize = size + "px";
+
+    if(count >= 5){
+        document.body.innerHTML = `
+        <div class="big-screen">
+            🎉 协议生效 🎉 <br><br>
+            💖 你已经成功原谅我啦老婆 💖 <br><br>
+            📞 现在请给我一个视频通话抱抱你的老公！
+        </div>`;
+    }
+}
+
+// 不同意按钮乱跑（但不会盖住同意）
+reject.onclick = function(){
+    const container = document.querySelector(".button-container");
+    container.style.position = "static";
+
+    reject.style.position = "fixed";
+    reject.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    reject.style.top = Math.random() * (window.innerHeight - 60) + "px";
+}
+
+// 飘爱心
+setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random()*20+15)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+},300);
+</script>
+
+</body>
+</html>
